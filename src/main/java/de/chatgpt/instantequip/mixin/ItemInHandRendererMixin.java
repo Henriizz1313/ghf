@@ -9,13 +9,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(ItemInHandRenderer.class)
 public abstract class ItemInHandRendererMixin {
-    @Inject(method = "shouldCauseReequipAnimation", at = @At("HEAD"), cancellable = true)
-    private static void instantEquip$disableReequipAnimation(
+    @Inject(method = "shouldInstantlyReplaceVisibleItem", at = @At("HEAD"), cancellable = true)
+    private void instantEquip$disableReequipAnimation(
             ItemStack oldStack,
             ItemStack newStack,
-            int slot,
             CallbackInfoReturnable<Boolean> cir
     ) {
-        cir.setReturnValue(false);
+        cir.setReturnValue(true);
     }
 }
