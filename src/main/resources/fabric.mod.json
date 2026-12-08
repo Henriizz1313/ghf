@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "instant_equip",
+  "version": "${version}",
+  "name": "Instant Equip",
+  "description": "Removes the hand item re-equip animation when switching items.",
+  "authors": ["ChatGPT"],
+  "environment": "client",
+  "mixins": ["instant_equip.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
